@@ -65,6 +65,8 @@ def load_config(path, root):
         raise Inconclusive('launch_env must be a string dictionary')
     if not isinstance(config.get('skip_animation_idle', False), bool):
         raise Inconclusive('skip_animation_idle must be a boolean')
+    if config.get('skip_animation_idle'):
+        raise Inconclusive('skip_animation_idle=true is unsupported; the native runner uses public XCTest idling')
     return config
 
 
@@ -137,7 +139,7 @@ class Run:
         self.checks = []
         self.problems = []
         self.driver_errors = []
-        self.manifest = {'api_version': 1, 'plugin_version': '0.1.0', 'checkout': str(root),
+        self.manifest = {'api_version': 1, 'plugin_version': '0.2.0', 'checkout': str(root),
                          'config': config, 'proof_sha256': digest(proof), 'checks': self.checks,
                          'problems': self.problems, 'driver_errors': self.driver_errors,
                          'status': 'INCONCLUSIVE', 'cleanup': 'not started',
@@ -231,7 +233,8 @@ class Run:
         _, rev = self.shell(['git', 'rev-parse', 'HEAD'], 'revision')
         self.manifest['revision'] = rev.strip()
         self.manifest['source_before'] = fingerprint(self.root)
-        self.manifest['runner_sha256'] = digest(SKILL / 'runner/Sources/Runner/VRunner.swift')
+        self.manifest['runner_sources_sha256'] = {str(p.relative_to(SKILL)): digest(p)
+            for p in sorted((SKILL / 'runner/Sources').rglob('*.swift'))}
         self.shell(['xcodebuild', '-version'], 'xcode-version')
         _, data = self.shell(['xcrun', 'simctl', 'list', 'runtimes', '-j'], 'runtimes')
         runtime = select_runtime(json.loads(data), self.config['runtime'], self.config['device_type'])
@@ -264,7 +267,7 @@ class Run:
         self.manifest['source_built'] = fingerprint(self.root)
         if self.manifest['source_before'] != self.manifest['source_built']:
             raise Inconclusive('Source changed during build; rerun against stable inputs')
-        self.shell(['xcodebuild', '-project', SKILL / 'runner/VRunner.xcodeproj', '-scheme', 'VRunner-iOS',
+        self.shell(['xcodebuild', '-project', SKILL / 'runner/AppleProofRunner.xcodeproj', '-scheme', 'AppleProofRunner',
                     '-destination', destination, '-derivedDataPath', self.folder / 'runner-build',
                     'CODE_SIGNING_ALLOWED=NO', 'build-for-testing'], 'runner-build', timeout=900)
         self.shell(['xcrun', 'simctl', 'install', self.udid, app], 'install')
@@ -280,14 +283,12 @@ class Run:
         xtr = list((self.folder / 'runner-build/Build/Products').glob('*.xctestrun'))
         if len(xtr) != 1:
             raise Inconclusive('Expected exactly one runner xctestrun')
-        environment = {**os.environ, 'TEST_RUNNER_VRUNNER_TOKEN': self.token,
-                       'TEST_RUNNER_VRUNNER_PORT': str(self.port),
-                       'TEST_RUNNER_VRUNNER_BUNDLE': self.config['bundle_id']}
-        if self.config.get('skip_animation_idle', False):
-            environment['TEST_RUNNER_VRUNNER_SKIP_ANIMATIONS'] = '1'
+        environment = {**os.environ, 'TEST_RUNNER_APPLE_PROOF_TOKEN': self.token,
+                       'TEST_RUNNER_APPLE_PROOF_PORT': str(self.port),
+                       'TEST_RUNNER_APPLE_PROOF_BUNDLE': self.config['bundle_id']}
         args = ['xcodebuild', 'test-without-building', '-xctestrun', str(xtr[0]), '-destination', destination,
                 '-parallel-testing-enabled', 'NO', '-maximum-concurrent-test-simulator-destinations', '1',
-                '-only-testing', 'VRunnerUITests-iOS/VRunner/testServe', '-collect-test-diagnostics', 'never',
+                '-only-testing', 'NativeProofTests/NativeProofTests/testCommands', '-collect-test-diagnostics', 'never',
                 '-resultBundlePath', str(self.folder / 'runner.xcresult')]
         self.record({'command': args})
         with (self.folder / 'runner.log').open('w') as log:

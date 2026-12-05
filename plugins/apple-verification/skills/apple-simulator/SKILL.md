@@ -40,7 +40,7 @@ Read [the API contract](references/api.md) when preparing an app adapter or proo
 The helper creates a new, exclusively owned simulator, builds the app from the supplied
 checkout, checks source stability, installs it, checks the installed binary hash,
 starts the generic XCUITest runner, and waits for the repo-defined ready element.
-No fixed app identifiers, launch flags, onboarding actions or telemetry are supplied
+The native runner uses public XCTest APIs. No fixed app identifiers, launch flags, onboarding actions or telemetry are supplied
 by this plugin. Existing simulators and their app data are never reset.
 
 The repo's Python proof acts through native UI and asserts observable results. Setup

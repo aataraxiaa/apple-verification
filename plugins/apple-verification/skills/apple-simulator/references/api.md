@@ -28,8 +28,8 @@ includes the configured device. Explicit runtime identifiers must also support t
 device; hardware-specific runtimes are not interchangeable with general iOS runtimes.
 
 Optional: `launch_args` string array, `launch_env` string dictionary, `build_settings`
-array of `KEY=VALUE` assignments, `skip_animation_idle` boolean. The latter opts into
-the reference runner's private XCTest workaround; ordinary XCTest waits are default.
+array of `KEY=VALUE` assignments. The legacy `skip_animation_idle` field may be false
+or absent; true is rejected. The runner uses public XCTest idling.
 No shell strings are evaluated. Build scripts and proof files are executable repo code.
 Use trusted local projects. Configured launch arguments/environment are evidence:
 do not put credentials in them.
@@ -55,9 +55,9 @@ standard library; this prototype does not install app dependencies into the plug
 
 Locators are dictionaries such as `{"id":"save"}`, `{"label":"Done","role":"button"}`.
 Only use `nth` after examining ambiguity; the base never guesses. The runner resolves
-locators anew for each action. `command` exposes `tree`, `get`, `wait`, `tap`, `type`,
-`key`, `swipe`, `alert`, `state`, `launch`, `terminate`, and the reference runner's other
-operations. Consult runner source for advanced payloads; do not invent schemas.
+locators anew for each action. See the supported commands below; unknown operations
+are refused. Version 0.2.0 retains helper API 1 for the documented proof methods,
+but does not promise compatibility with undocumented commands from 0.1.0.
 
 Readiness is setup, not an assertion. A proof must record at least one assertion.
 UI refusal is INCONCLUSIVE except when explicitly tested with `expect_refusal`.
@@ -78,3 +78,37 @@ listener from being accepted as the runner. A port race produces a setup failure
 local artifacts; the plugin never publishes them. Cleanup failure prevents PASS.
 A hard kill/power failure can leave an owned simulator; inspect the saved manifest
 and current inventory before targeted recovery.
+
+## Native command contract (0.2.0)
+
+Requests and responses are JSON objects over authenticated loopback HTTP. A response
+has `ok` and either operation-specific fields or a refusal `code`. A busy driver
+refuses concurrent commands. The harness owns authentication and connection setup.
+
+| op | Inputs | Result |
+| --- | --- | --- |
+| ping | none | driver identity and protocol version |
+| launch | args: string array, env: string dictionary | launches configured app |
+| terminate | none | terminates configured app |
+| state | none | native application state (4 = foreground) |
+| tree | none | flat elements list, capped at 500, with truncated flag |
+| get | sel | element attributes |
+| wait | sel, state: visible/hidden, timeout: 0–30 seconds (default 10) | desired state observed |
+| tap | sel | native tap |
+| type | sel, text | taps editable text element and types text |
+| key | key: return/delete/tab | types key; requires visible software keyboard |
+| swipe | sel, direction: up/down/left/right | native swipe on the element |
+| alert | none | one app alert and its buttons; use tap to choose a button |
+| shutdown | none | ends runner session |
+
+Selectors combine exact `id` and `label` strings with optional `role` and zero-based
+integer `nth`. At least id, label or role is required. Unknown selector fields/roles
+are rejected. Roles: button, text/staticText, textField, secureTextField, textView,
+switch, slider, cell, link, image, scrollView, table, collectionView, navigationBar,
+alert, sheet, other. `id` matches the accessibility identifier only.
+
+Visible means exists and hittable; hidden means absent or not hittable. Multiple
+matches are AMBIGUOUS even for hidden waits unless nth was explicitly supplied.
+UI observations/actions require the configured app to be foreground. Disabled or
+unhittable actions are refused. Unexpected XCTest issues produce UI_ERROR. No
+system-alert handling, private idling workaround, or undocumented operation is offered.

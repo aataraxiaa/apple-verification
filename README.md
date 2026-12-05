@@ -5,10 +5,9 @@ app's repo-local verify skill; that skill loads this plugin for shared simulator
 build, native UI driving, evidence, and cleanup. The app keeps its feature maps,
 launch configuration, selectors and proofs. There is no AStack runtime dependency.
 
-The initial capability is **apple-simulator**, API 1, for iOS simulators. It follows
-the Apple browsers verifier's Python-proof → harness → XCUITest-runner structure.
-The generic Swift runner is adapted under Apache-2.0; see [NOTICE](NOTICE.md).
-DuckDuckGo app behavior, telemetry and signing assumptions are not included.
+The initial capability is **apple-simulator**, API 1, for iOS simulators. A Python
+proof calls the shared harness, which drives the app through a native XCTest runner.
+The runner uses public XCTest and Network APIs. The project is Apache-2.0 licensed.
 
 ## Install
 
@@ -92,15 +91,24 @@ python3 -m unittest discover -s tests -v
 claude plugin validate plugins/apple-verification
 ```
 
-The runtime acceptance sequence is: real increment proof PASS; driver-refusal proof
-PASS; deliberately wrong expectation FAIL with the observed value; evidence remains
-and each owned simulator is deleted. Pica supplies a second, repo-owned Settings
-round-trip proof in its own repository. On 5 December 2026, the installed plugin
-passed the Counter increment and refusal proofs and Pica's Settings round trip on
-an iPhone 17 Pro simulator with iOS 27.2 and Xcode 27.2. The deliberate Counter
-failure reported Count: 1 versus expected Count: 99. Owned simulators were deleted;
-16 harness unit tests passed. A syntax check or compilation alone does not prove
-this acceptance sequence.
+Version 0.2.0 passed Pica's Settings round trip and the Counter increment/refusal
+proofs on an iPhone 17 Pro simulator with iOS 27.2 and Xcode 27.2. The deliberate
+Counter failure reported Count: 1 versus expected Count: 99. The expanded native
+command proof passed 27 checks, including authentication, selectors, text, alerts
+and scrolling. All owned simulators were deleted. The harness has 17 passing unit
+tests; HTTP framing checks cover fragmented input and malformed requests.
+
+To run the framing checks, set EVIDENCE to an external artifact directory:
+
+```sh
+swiftc plugins/apple-verification/skills/apple-simulator/runner/Sources/Tests/HTTPRequestBuffer.swift \
+  tests/HTTPFramingTests.swift -o "$EVIDENCE/http-framing-tests"
+"$EVIDENCE/http-framing-tests"
+```
+
+Run all four Counter proofs from an independent checkout of the example. The wrong
+expectation must return FAIL with the observed value; the other proofs must PASS.
+A syntax check or compilation alone does not establish native UI behavior.
 
 ## Current scope
 
@@ -110,5 +118,5 @@ sticky assertions; screenshots and action transcripts; external evidence; cleanu
 on normal completion, exceptions and Ctrl-C. Existing simulators are untouched.
 
 Not yet included: macOS, physical devices, build reuse, video, telemetry, before/after
-comparison, an automatic repo adapter generator, or full upstream driver trust-suite
+comparison, an automatic repo adapter generator, or exhaustive driver contract
 coverage. These are experimental sources, not a claim of runtime certification.

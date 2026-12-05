@@ -9,30 +9,30 @@
       <BuildActionEntries>
          <BuildActionEntry
             buildForTesting = "YES"
-            buildForRunning = "YES"
-            buildForProfiling = "YES"
-            buildForArchiving = "YES"
-            buildForAnalyzing = "YES">
-            <BuildableReference
-               BuildableIdentifier = "primary"
-               BlueprintIdentifier = "5A9C62AF1A3C110F91F03516"
-               BuildableName = "VRHost-iOS.app"
-               BlueprintName = "VRHost-iOS"
-               ReferencedContainer = "container:VRunner.xcodeproj">
-            </BuildableReference>
-         </BuildActionEntry>
-         <BuildActionEntry
-            buildForTesting = "YES"
             buildForRunning = "NO"
             buildForProfiling = "NO"
             buildForArchiving = "NO"
             buildForAnalyzing = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "0A9302F8166F807738EC3D8A"
-               BuildableName = "VRunnerUITests-iOS.xctest"
-               BlueprintName = "VRunnerUITests-iOS"
-               ReferencedContainer = "container:VRunner.xcodeproj">
+               BlueprintIdentifier = "A7B3C205091CF3B2B9CB5763"
+               BuildableName = "NativeProofTests.xctest"
+               BlueprintName = "NativeProofTests"
+               ReferencedContainer = "container:AppleProofRunner.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "YES"
+            buildForProfiling = "YES"
+            buildForArchiving = "YES"
+            buildForAnalyzing = "YES">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "D1832761B3928E9DEC81D07B"
+               BuildableName = "ProofHost.app"
+               BlueprintName = "ProofHost"
+               ReferencedContainer = "container:AppleProofRunner.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -46,10 +46,10 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "5A9C62AF1A3C110F91F03516"
-            BuildableName = "VRHost-iOS.app"
-            BlueprintName = "VRHost-iOS"
-            ReferencedContainer = "container:VRunner.xcodeproj">
+            BlueprintIdentifier = "D1832761B3928E9DEC81D07B"
+            BuildableName = "ProofHost.app"
+            BlueprintName = "ProofHost"
+            ReferencedContainer = "container:AppleProofRunner.xcodeproj">
          </BuildableReference>
       </MacroExpansion>
       <Testables>
@@ -58,10 +58,10 @@
             parallelizable = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "0A9302F8166F807738EC3D8A"
-               BuildableName = "VRunnerUITests-iOS.xctest"
-               BlueprintName = "VRunnerUITests-iOS"
-               ReferencedContainer = "container:VRunner.xcodeproj">
+               BlueprintIdentifier = "A7B3C205091CF3B2B9CB5763"
+               BuildableName = "NativeProofTests.xctest"
+               BlueprintName = "NativeProofTests"
+               ReferencedContainer = "container:AppleProofRunner.xcodeproj">
             </BuildableReference>
          </TestableReference>
       </Testables>
@@ -82,10 +82,10 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "5A9C62AF1A3C110F91F03516"
-            BuildableName = "VRHost-iOS.app"
-            BlueprintName = "VRHost-iOS"
-            ReferencedContainer = "container:VRunner.xcodeproj">
+            BlueprintIdentifier = "D1832761B3928E9DEC81D07B"
+            BuildableName = "ProofHost.app"
+            BlueprintName = "ProofHost"
+            ReferencedContainer = "container:AppleProofRunner.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -99,10 +99,10 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "5A9C62AF1A3C110F91F03516"
-            BuildableName = "VRHost-iOS.app"
-            BlueprintName = "VRHost-iOS"
-            ReferencedContainer = "container:VRunner.xcodeproj">
+            BlueprintIdentifier = "D1832761B3928E9DEC81D07B"
+            BuildableName = "ProofHost.app"
+            BlueprintName = "ProofHost"
+            ReferencedContainer = "container:AppleProofRunner.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

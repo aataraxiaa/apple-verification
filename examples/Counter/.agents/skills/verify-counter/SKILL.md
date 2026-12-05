@@ -18,3 +18,7 @@ must FAIL with Count: 1 observed versus Count: 99 expected, not a setup error.
 
 Inspect reports and screenshots. Report increment behavior only if the real proof
 passes. Input validation, installation, or a successful build alone are not UI proof.
+
+For native runner changes, also run `verification/native_contract.py` from a fresh
+independent copy of this example. It exercises transport refusals, selectors, text,
+keyboard, alert and scroll operations against the native app.

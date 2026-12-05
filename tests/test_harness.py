@@ -130,6 +130,21 @@ class HarnessTests(unittest.TestCase):
         self.assertEqual(run.checks[0]['observed'], 'Count: 1')
         self.assertFalse(run.checks[0]['passed'])
 
+    def test_removed_private_idling_option_is_refused(self):
+        (self.root / 'App.xcodeproj').mkdir()
+        config = {'schema_version': 1, 'project': 'App.xcodeproj', 'scheme': 'App',
+                  'configuration': 'Debug', 'app_product': 'Debug/App.app',
+                  'bundle_id': 'example.app', 'device_type': 'iphone17',
+                  'runtime': 'latest-ios', 'ready': {'id': 'home'},
+                  'skip_animation_idle': True}
+        path = self.root / 'app.json'
+        path.write_text(json.dumps(config))
+        with self.assertRaisesRegex(base.Inconclusive, 'public XCTest idling'):
+            base.load_config(path, self.root)
+        config['skip_animation_idle'] = False
+        path.write_text(json.dumps(config))
+        self.assertEqual(base.load_config(path, self.root), config)
+
 
 class RuntimeSelectionTests(unittest.TestCase):
     def inventory(self):
