@@ -1,0 +1,9 @@
+{
+  "name": "apple-verification",
+  "version": "0.1.0",
+  "description": "Shared Apple verification capabilities for repo-local app verification skills.",
+  "license": "Apache-2.0",
+  "author": {
+    "name": "Apple Verification contributors"
+  }
+}

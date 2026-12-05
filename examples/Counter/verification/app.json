@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "project": "Counter.xcodeproj",
+  "scheme": "Counter",
+  "configuration": "Debug",
+  "app_product": "Debug-iphonesimulator/Counter.app",
+  "bundle_id": "org.appleverification.example.counter",
+  "device_type": "com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro",
+  "runtime": "latest-ios",
+  "launch_args": [],
+  "ready": {
+    "id": "counter.increment"
+  }
+}

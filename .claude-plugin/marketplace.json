@@ -1,0 +1,15 @@
+{
+  "name": "apple-verification",
+  "owner": {
+    "name": "Apple Verification contributors"
+  },
+  "plugins": [
+    {
+      "name": "apple-verification",
+      "source": "./plugins/apple-verification",
+      "description": "Shared Apple verification capabilities for repo-local app verification skills.",
+      "version": "0.1.0"
+    }
+  ],
+  "description": "Shared Apple verification infrastructure for repo-local skills."
+}
