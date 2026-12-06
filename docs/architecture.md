@@ -5,6 +5,13 @@
 There are three separate places: the app checkout, the installed plugin, and an
 external evidence folder. The agent connects them for each verification attempt.
 
+The shared [apple-verify skill](../plugins/apple-verification/skills/apple-verify/SKILL.md)
+resolves platform, host and environment from the task before execution. Host
+(`local` or a remote Mac) and environment (`direct` or `vm`) are independent. The
+same native macOS proof can run in either desktop. The existing simulator harness
+remains the executable iOS capability illustrated below; macOS and remote/VM
+execution currently use agent-orchestrated workflows rather than this harness.
+
 ```mermaid
 flowchart TB
     Request["You ask to verify an app flow"] --> Agent["Agent"]

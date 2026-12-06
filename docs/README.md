@@ -1,8 +1,10 @@
 # Start here
 
-Apple Verification is a shared tool for checking that an iPhone app behaves as
-expected in an iOS simulator. It builds the app, opens it, performs native UI
-actions, checks the results, and saves evidence.
+Apple Verification supplies shared skills for native Apple UI verification.
+The `apple-verify` entry point selects a local or remote Mac and direct or VM
+execution from the task prompt. Its executable iOS capability builds the app,
+performs native UI actions in a simulator, checks results and saves evidence.
+macOS uses an agent-orchestrated native XCTest workflow.
 
 Each app supplies the knowledge of **what to check**. This repository supplies the
 machinery for **running those checks**.
@@ -12,11 +14,11 @@ machinery for **running those checks**.
 | Piece | What it means | Example |
 | --- | --- | --- |
 | Plugin | The package installed into Codex or Claude Code | `apple-verification` |
-| Shared skill | Instructions telling the agent how to use that package | `apple-simulator` |
+| Shared skill | Select execution, then run the appropriate capability | `apple-verify`, `apple-simulator` |
 | App's verify skill | Instructions inside an app repository that connect its checks to the plugin | Pica's `verify-ios` |
 | Feature map | A written description of a flow, how to reach it, and what should happen | Home → Settings → Done → Home |
 | Configuration | The project's build and launch details | Scheme, bundle ID, simulator, ready element |
-| Proof | A small Python test that performs actions and checks observations | Tap Add one; require Count: 1 |
+| Proof | An app-owned Python simulator proof or native macOS XCTest | Activate Add one; require Count: 1 |
 | Harness | The Python program that manages a complete attempt | `apple_verify.py` |
 | Native runner | The Swift XCTest program that finds and operates native UI elements | `NativeSession` and its test host |
 | Evidence | Files left behind so a person can inspect the result | Report, screenshots, action transcript, logs |
@@ -60,7 +62,9 @@ the explanation and rendered by GitHub.
 
 ## Current boundaries
 
-The current capability runs on a Mac with full Xcode and an available iOS simulator
-runtime. It supports iOS simulators, not physical devices or macOS app verification.
-It does not publish apps or upload evidence. AStack can select the app's local
-verify skill, but the harness has no AStack runtime dependency.
+The executable harness supports iOS simulators. The apple-verify skill also guides
+macOS proofs and local/remote, direct/VM execution; those workflows are not yet
+validated end to end by this package. An iPhone proof does not establish iPad
+coverage. Physical devices are not supported. Remote/VM attempts retrieve evidence
+to the initiating machine; evidence is not published. AStack can select the app's
+local verify skill, but the harness has no AStack runtime dependency.

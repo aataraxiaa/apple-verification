@@ -1,12 +1,24 @@
 # Apple Verification
 
-Apple Verification builds an iPhone app, drives its native UI in a fresh simulator,
-checks what happened, and saves a report with screenshots and logs. Each app keeps
-its own verification instructions, feature maps, configuration and Python tests.
-This plugin supplies the shared machinery for running them.
+Apple Verification supplies app-agnostic skills for native Apple UI verification.
+Each app owns its feature maps, build configuration, fixtures and proofs.
 
-The current capability is **apple-simulator**, helper API **1**, for iOS simulators.
-It runs on a Mac with full Xcode and uses a Python harness plus a native XCTest runner.
+**apple-verify** selects the host and execution environment from the task prompt:
+local or remote Mac, directly on that Mac or inside a VM. For example:
+
+- “Verify the Mac app directly on the Mac mini.”
+- “Verify locally in a VM so I can keep using my MacBook.”
+- “Verify directly on this MacBook; you can use its desktop.”
+- “Verify the iPad layout in a local simulator.”
+
+Remote execution does not imply a VM, and direct execution does not require a
+separate account. The selected environment is recorded with each attempt.
+
+The executable **apple-simulator** capability, helper API **1**, builds and drives
+iOS simulator apps with a Python harness and native XCTest runner. **apple-verify**
+uses that capability for iPhone/iPad and guides native macOS XCTest proofs for Mac
+apps. Remote/VM preparation and macOS execution are agent-orchestrated workflows;
+there is no shared macOS Python driver or remote/VM CLI yet.
 The project is Apache-2.0 licensed. AStack can select an app's local verify skill,
 but is not required by the harness.
 
@@ -66,6 +78,12 @@ claude --plugin-dir /absolute/path/to/apple-verification/plugins/apple-verificat
 
 
 ## Use from an app repository
+
+For host/environment selection, start with the shared
+[apple-verify skill](plugins/apple-verification/skills/apple-verify/SKILL.md).
+The app's local verifier supplies product knowledge; execution choices come from
+the task. macOS adapters supply focused native XCTest proofs and build settings.
+Existing iOS adapters can continue calling apple-simulator directly:
 
 Create a local verify skill that names `apple-simulator` from `apple-verification`,
 requires helper API 1, and supplies the app root, repo-owned config, proof, and an
@@ -131,6 +149,12 @@ and installed-binary hashes; authenticated generic XCUITest driver; Python proof
 sticky assertions; screenshots and action transcripts; external evidence; cleanup
 on normal completion, exceptions and Ctrl-C. Existing simulators are untouched.
 
-Not yet included: macOS, physical devices, build reuse, video, telemetry, before/after
-comparison, an automatic repo adapter generator, or exhaustive driver contract
-coverage. These are experimental sources, not a claim of runtime certification.
+The apple-verify skill additionally describes direct/VM execution on local/remote
+Macs and native macOS XCTest proofs. These workflows have not yet been exercised
+end to end by this package. iPad device selection uses the iOS capability, but the
+recorded native validation above is iPhone-only.
+
+Not yet included in the executable harness: macOS, remote/VM lifecycle, physical
+devices, build reuse, video, telemetry, before/after comparison, an automatic repo
+adapter generator, or exhaustive driver contract coverage. These are experimental
+sources, not a claim of runtime certification.

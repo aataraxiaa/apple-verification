@@ -13,6 +13,9 @@ apple-verification/
 ├── plugins/apple-verification/           The installable package
 │   ├── .codex-plugin/plugin.json          Codex package metadata
 │   ├── .claude-plugin/plugin.json         Claude Code package metadata
+│   ├── skills/apple-verify/
+│   │   ├── SKILL.md                      Host/environment selection and orchestration
+│   │   └── references/                   Direct/remote/VM and native macOS workflows
 │   └── skills/apple-simulator/
 │       ├── SKILL.md                      Agent-facing usage instructions
 │       ├── references/api.md             Configuration and command contract
