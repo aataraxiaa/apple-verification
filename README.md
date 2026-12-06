@@ -1,13 +1,27 @@
 # Apple Verification
 
-An experimental Apple verification base for personal app projects. AStack selects the
-app's repo-local verify skill; that skill loads this plugin for shared simulator,
-build, native UI driving, evidence, and cleanup. The app keeps its feature maps,
-launch configuration, selectors and proofs. There is no AStack runtime dependency.
+Apple Verification builds an iPhone app, drives its native UI in a fresh simulator,
+checks what happened, and saves a report with screenshots and logs. Each app keeps
+its own verification instructions, feature maps, configuration and Python tests.
+This plugin supplies the shared machinery for running them.
 
-The initial capability is **apple-simulator**, API 1, for iOS simulators. A Python
-proof calls the shared harness, which drives the app through a native XCTest runner.
-The runner uses public XCTest and Network APIs. The project is Apache-2.0 licensed.
+The current capability is **apple-simulator**, helper API **1**, for iOS simulators.
+It runs on a Mac with full Xcode and uses a Python harness plus a native XCTest runner.
+The project is Apache-2.0 licensed. AStack can select an app's local verify skill,
+but is not required by the harness.
+
+## Understand the project
+
+**[Start here: the pieces in plain English](docs/README.md)**
+
+| Question | Guide |
+| --- | --- |
+| What lives in the plugin versus my app? | [Who owns what?](docs/architecture.md) |
+| What happens when I run a proof? | [Follow one verification run](docs/verification-run.md) |
+| Which files should I read or change? | [Repository map](docs/repository-map.md) |
+| What are the exact fields and commands? | [API reference](plugins/apple-verification/skills/apple-simulator/references/api.md) |
+
+The guides include editable Mermaid diagrams for architecture and execution flow.
 
 ## Install
 
@@ -40,14 +54,14 @@ codex plugin add apple-verification@apple-verification
 For Claude Code, use:
 
 ```text
-/plugin marketplace add /absolute/path/to/verify-apple-base
+/plugin marketplace add /absolute/path/to/apple-verification
 /plugin install apple-verification@apple-verification
 ```
 
 For temporary Claude Code development loading:
 
 ```sh
-claude --plugin-dir /absolute/path/to/verify-apple-base/plugins/apple-verification
+claude --plugin-dir /absolute/path/to/apple-verification/plugins/apple-verification
 ```
 
 
